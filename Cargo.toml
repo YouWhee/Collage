@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/collage-core",
+    "crates/collage-imaging",
+    "crates/collage-layout",
+    "crates/collage-render",
+    "crates/collage-export",
+    "crates/collage-project",
+    "crates/collage-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[workspace.dependencies]
+# GUI: nur OpenGL (glow); wgpu folgt als optionales Feature. Keine GTK-Abhängigkeit.
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+# Datei-Dialog: Standard-Features von rfd (XDG-Portal, kein GTK).
+rfd = "0.15"
+# Bilder: nur die benötigten Formate. WebP: reines Rust (nur verlustfreier Export).
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "tiff", "bmp"] }
+kamadak-exif = "0.6"
+# Text im Export (Glyph-Rasterisierung); wird von egui ohnehin mitgebracht.
+ab_glyph = "0.2"
+rayon = "1.10"
+thiserror = "2"
+
+collage-core = { path = "crates/collage-core" }
+collage-imaging = { path = "crates/collage-imaging" }
+collage-layout = { path = "crates/collage-layout" }
+collage-render = { path = "crates/collage-render" }
+collage-export = { path = "crates/collage-export" }
+collage-project = { path = "crates/collage-project" }
+
+# Abhängigkeiten auch im Debug-Build optimiert, damit Bild-Dekodierung nicht quälend langsam ist.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

@@ -1,0 +1,11 @@
+[package]
+name = "collage-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Szene und Geometrie der Collage: Abstände, Rahmen, Zuschnitt, Drehung (reine Mathematik, keine externen Abhängigkeiten)"
+
+[dependencies]
+collage-core.workspace = true
+collage-layout.workspace = true

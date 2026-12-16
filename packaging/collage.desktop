@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Collage
+GenericName=Fotocollage
+GenericName[en]=Photo collage
+Comment=Fotocollagen lokal erstellen
+Comment[en]=Create photo collages locally
+Exec=collage %f
+Icon=collage
+Terminal=false
+Categories=Graphics;Photography;
+MimeType=application/x-collage-project;
+StartupWMClass=collage
+Keywords=Collage;Fotos;Photo;

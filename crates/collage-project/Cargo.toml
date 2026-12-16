@@ -1,0 +1,11 @@
+[package]
+name = "collage-project"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Projektdatei der Collage: Speichern, Laden, Rückgängig/Wiederholen, Autosave"
+
+[dependencies]
+collage-core.workspace = true
+collage-layout.workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "collage-export"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Export der Collage: rendert die Szene in voller Auflösung nach PNG, JPEG, WebP (verlustfrei) und PDF"
+
+[dependencies]
+collage-core.workspace = true
+collage-layout.workspace = true
+collage-render.workspace = true
+collage-imaging.workspace = true
+image.workspace = true
+ab_glyph.workspace = true
+thiserror.workspace = true

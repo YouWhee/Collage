@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-collage-project">
+    <comment>Collage project</comment>
+    <comment xml:lang="de">Collage-Projekt</comment>
+    <magic priority="50"><match type="string" offset="0" value="collage-project "/></magic>
+    <glob pattern="*.collage"/>
+    <icon name="collage"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,22 @@
+# Plattform-Vorlagen für das Seitenverhältnis der Collage.
+#
+# Format (eine Vorlage pro Zeile, Trennzeichen Semikolon):
+#   Gruppe;Name (Deutsch);Name (Englisch);Breite;Höhe
+#
+# Breite und Höhe dürfen Pixelmaße sein, es zählt nur das Verhältnis (wird gekürzt).
+# Zeilen mit # und leere Zeilen werden ignoriert, fehlerhafte Zeilen werden übersprungen.
+#
+# Eigene Anpassung: diese Datei nach ~/.config/collage/presets.txt kopieren und dort ändern.
+# Eine vorhandene Benutzerdatei ersetzt diese Standardliste vollständig.
+#
+# Hinweis: Die Maße der Plattformen ändern sich gelegentlich. Die Werte hier sind Richtwerte.
+
+Instagram;Quadrat;Square;1080;1080
+Instagram;Hochformat;Portrait;1080;1350
+Instagram;Story;Story;1080;1920
+Facebook;Beitrag;Post;1200;630
+Facebook;Titelbild;Cover;820;312
+Pinterest;Pin;Pin;1000;1500
+YouTube;Thumbnail;Thumbnail;1280;720
+LinkedIn;Beitrag;Post;1200;627
+LinkedIn;Titelbild;Cover;1584;396

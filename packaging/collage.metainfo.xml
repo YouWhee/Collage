@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>collage</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Collage</name>
+  <summary>Fotocollagen lokal erstellen</summary>
+  <description>
+    <p>Fotocollagen erstellen, bearbeiten und exportieren. Alle Bilder bleiben lokal, es gibt keine Cloud, keine Konten und keine Telemetrie.</p>
+  </description>
+  <launchable type="desktop-id">collage.desktop</launchable>
+  <provides><binary>collage</binary></provides>
+  <categories><category>Graphics</category></categories>
+</component>

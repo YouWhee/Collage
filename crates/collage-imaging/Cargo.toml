@@ -1,0 +1,12 @@
+[package]
+name = "collage-imaging"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Bildimport: Dekodieren, EXIF-Ausrichtung und Thumbnails (ohne GUI-Abhängigkeit)"
+
+[dependencies]
+image.workspace = true
+kamadak-exif.workspace = true
+thiserror.workspace = true
