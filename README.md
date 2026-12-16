@@ -196,9 +196,9 @@ benötigt. Das AppImage bringt keine Systembibliotheken mit (OpenGL, X11/Wayland
 
 ## Download
 ### .deb
-**[download]**
+**[download](https://github.com/YouWhee/Collage/releases/tag/Collage_1.2deb)**
 ### .AppImage
-**[download]**
+**[download](https://github.com/YouWhee/Collage/releases/tag/Collage_1.2.AppImage)**
 
 
 ## Entwicklungsstand: Abgeschlossen
