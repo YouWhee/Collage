@@ -182,6 +182,7 @@ Die Skripte laufen auf dem eigenen Rechner (Ubuntu 24.04 / Mint 22):
 
 ```bash
 cargo install cargo-deb                 # einmalig
+chmod +x ./packaging/build-deb.sh       # Datei ausführbar machen
 ./packaging/build-deb.sh                # -> target/debian/collage_0.1.0-1_amd64.deb
 
 # Anschließend lokal installieren
