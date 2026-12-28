@@ -76,6 +76,24 @@ Ist der Ordner nicht erreichbar (z. B. Datenträger fehlt), steht ein Hinweis da
 |:-------- | --------:|
 | <img width="1208" height="824" alt="Screenshot_2026-11-27_22-54-12" src="https://github.com/user-attachments/assets/5e86e8a2-9c28-43a3-8213-2a30ed649290" /> | <img width="1250" height="824" alt="Screenshot_2026-11-27_23-07-17" src="https://github.com/user-attachments/assets/5b1fdfb4-7f44-43c7-8bf1-28e683a04fb6" /> |  
 
+## Ausweismodus (Passbilder)
+
+Schalter **Ausweisfoto** in der Werkzeugleiste. Das in der Seitenleiste gewählte Foto (sonst das erste) wird verwendet.
+
+- **Ausrichten:** Das Foto erscheint im Passbildformat mit Schablone (größter und kleinster zulässiger Kopf, Augenbereich, Mittelachse). Ziehen verschiebt, Mausrad zoomt, Schieberegler für Zoom und leichte Drehung.
+- **Bogen:** Ansicht des fertigen Bogens (nur Vorschau). Einstellungen rechts: Bogengröße (z. B. 10 × 15 cm), Bildformat (z. B. 35 × 45 mm), Spalten/Zeilen (Standard: so viele wie passen), Abstände waagerecht/senkrecht und Position, jeweils in 0,1 mm. Angezeigt werden Block, Restplatz und Ränder.
+- **Export:** Pixelgröße = Bogenmaß × DPI (z. B. 10 × 15 cm bei 600 dpi = 3543 × 2362 px). Auf ganze Pixel gerundet, Abweichung bei 600 dpi unter 0,05 mm. PDF enthält das exakte Papiermaß.
+- Einstellungen werden in der `.collage`-Datei gespeichert (Schlüssel `passport`).
+- Option **Dünner Rahmen**: 1 Pixel breiter grauer Rahmen um jedes Bild (im Export genau 1 px, liegt innerhalb der Bildzelle, Bildmaß bleibt exakt).
+- Grenzen: nur „Füllen“ (Foto muss den Ausschnitt ausfüllen), keine Schnittmarken, Abstände bleiben weiß, überall dasselbe Foto.
+- Die Schablonenmaße (35 × 45 mm: Kopf 32–36 mm, Augenband 13,1–22,5 mm von oben) sind aus der amtlichen Zeichnung abgeleitet und als Konstanten in `collage-core/src/passport.rs` dokumentiert; bitte gegen das amtliche PDF prüfen.  
+
+| Biometrisches Bild ausrichten | Druckbogen finalisieren und exportieren |  
+|:-------- | --------:|
+| <img width="1360" height="888" alt="Screenshot_2026-12-28_21-20-27" src="https://github.com/user-attachments/assets/81dc292a-3203-4912-9b46-b1a85963db62" />
+ | <img width="1360" height="888" alt="Screenshot_2026-12-28_21-20-30" src="https://github.com/user-attachments/assets/b489920b-0ad3-44a7-a6c8-4c47955a3f57" />
+ |  
+
 ## Rahmen und Abstände
 - Stilvorlagen: Klar, Galerie, Abgerundet, Dunkel, Randlos  
 - Rahmenbreite und Farbe einstellbar
