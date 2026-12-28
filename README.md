@@ -76,7 +76,7 @@ Ist der Ordner nicht erreichbar (z. B. Datenträger fehlt), steht ein Hinweis da
 |:-------- | --------:|
 | <img width="1208" height="824" alt="Screenshot_2026-11-27_22-54-12" src="https://github.com/user-attachments/assets/5e86e8a2-9c28-43a3-8213-2a30ed649290" /> | <img width="1250" height="824" alt="Screenshot_2026-11-27_23-07-17" src="https://github.com/user-attachments/assets/5b1fdfb4-7f44-43c7-8bf1-28e683a04fb6" /> |  
 
-## Ausweismodus (Passbilder)
+## Ausweismodus (Passbilder) ab Version 1.3
 
 Schalter **Ausweisfoto** in der Werkzeugleiste. Das in der Seitenleiste gewählte Foto (sonst das erste) wird verwendet.
 
@@ -206,6 +206,11 @@ sudo apt install ./target/debian/collage_*.deb
 
 # AppImage: appimagetool von https://github.com/AppImage/appimagetool/releases als "appimagetool" im PATH ablegen
 ./packaging/build-appimage.sh           # -> target/Collage-x86_64.AppImage
+
+#### appimagetool Hinweismeldungen ausblenden
+sed -i 's|ARCH=x86_64 appimagetool "\$APPDIR"|ARCH=x86_64 appimagetool --no-appstream "$APPDIR"|' packaging/build-appimage.sh
+grep -n appimagetool packaging/build-appimage.sh
+./packaging/build-appimage.sh
 ```
 
 Das .deb installiert Programm, Startmenü-Eintrag, Icon und den MIME-Typ `.collage`. Zur Laufzeit wird `libgl1`
