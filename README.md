@@ -86,7 +86,7 @@ Schalter **Ausweisfoto** in der Werkzeugleiste. Das in der Seitenleiste gewählt
 - Einstellungen werden in der `.collage`-Datei gespeichert (Schlüssel `passport`).
 - Option **Dünner Rahmen**: 1 Pixel breiter grauer Rahmen um jedes Bild (im Export genau 1 px, liegt innerhalb der Bildzelle, Bildmaß bleibt exakt).
 - Grenzen: nur „Füllen“ (Foto muss den Ausschnitt ausfüllen), keine Schnittmarken, Abstände bleiben weiß, überall dasselbe Foto.
-- Die Schablonenmaße (35 × 45 mm: Kopf 32–36 mm, Augenband 13,1–22,5 mm von oben) sind aus der amtlichen Zeichnung abgeleitet und als Konstanten in `collage-core/src/passport.rs` dokumentiert; bitte gegen das amtliche PDF prüfen.  
+- **Die Schablonenmaße (35 × 45 mm: Kopf 32–36 mm, Augenband 13,1–22,5 mm von oben) sind aus der amtlichen Zeichnung abgeleitet und als Konstanten in `collage-core/src/passport.rs` dokumentiert; bitte gegen das amtliche PDF auf Änderungen vor Nutzung prüfen.**  
 
 | Biometrisches Bild ausrichten | Druckbogen finalisieren und exportieren |  
 |:-------- | --------:|
