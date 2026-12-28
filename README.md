@@ -90,8 +90,7 @@ Schalter **Ausweisfoto** in der Werkzeugleiste. Das in der Seitenleiste gewählt
 
 | Biometrisches Bild ausrichten | Druckbogen finalisieren und exportieren |  
 |:-------- | --------:|
-| <img width="1360" height="888" alt="Screenshot_2026-12-28_21-20-27" src="https://github.com/user-attachments/assets/81dc292a-3203-4912-9b46-b1a85963db62" />  | <img width="1360" height="888" alt="Screenshot_2026-12-28_21-20-30" src="https://github.com/user-attachments/assets/b489920b-0ad3-44a7-a6c8-4c47955a3f57" />
- |  
+| <img width="1360" height="888" alt="Screenshot_2026-12-28_21-20-27" src="https://github.com/user-attachments/assets/81dc292a-3203-4912-9b46-b1a85963db62" />  | <img width="1360" height="888" alt="Screenshot_2026-12-28_21-20-30" src="https://github.com/user-attachments/assets/b489920b-0ad3-44a7-a6c8-4c47955a3f57" /> |  
 
 ## Rahmen und Abstände
 - Stilvorlagen: Klar, Galerie, Abgerundet, Dunkel, Randlos  
