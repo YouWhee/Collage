@@ -59,6 +59,8 @@ pub struct Project {
     pub texts: Vec<TextItem>,
     pub background_image: Option<PathBuf>,
     pub images: Vec<ProjectImage>,
+    /// Ausweismodus: Bogen und Passbildformat; `None` = normale Collage.
+    pub passport: Option<collage_core::PassportSheet>,
 }
 
 impl Default for Project {
@@ -72,6 +74,7 @@ impl Default for Project {
             texts: Vec::new(),
             background_image: None,
             images: Vec::new(),
+            passport: None,
         }
     }
 }

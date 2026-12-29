@@ -140,6 +140,7 @@ impl CollageApp {
             texts,
             background_image: self.design.background_image.clone(),
             images,
+            passport: self.passport.active.then_some(self.passport.sheet),
         }
     }
 
@@ -191,6 +192,7 @@ impl CollageApp {
         let background_changed = self.design.background_image != design.background_image;
         self.assets = assets;
         self.design = design;
+        self.passport.restore(project.passport);
         if background_changed {
             self.bg_image = None;
             if let Some(path) = self.design.background_image.clone() {

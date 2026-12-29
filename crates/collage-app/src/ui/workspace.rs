@@ -129,6 +129,11 @@ pub fn show(ctx: &egui::Context, app: &mut CollageApp) {
             return;
         }
 
+        if app.passport.active {
+            crate::ui::passport::show_central(ui, ctx, app);
+            return;
+        }
+
         let area = ui.available_rect_before_wrap();
         let response = ui.interact(area, ui.id().with("canvas"), Sense::click_and_drag());
         let visuals = ui.visuals().clone();

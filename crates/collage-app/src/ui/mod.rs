@@ -10,6 +10,7 @@ pub mod folder;
 pub mod inspector;
 pub mod names;
 pub mod panels;
+pub mod passport;
 pub mod sidebar;
 pub mod statusbar;
 pub mod toolbar;

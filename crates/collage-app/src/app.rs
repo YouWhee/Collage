@@ -17,6 +17,7 @@ use crate::folder::FolderState;
 use crate::fonts::FontCatalog;
 use crate::import::{ImportMessage, ImportWorker, PreviewMessage, THUMBNAIL_EDGE};
 use crate::layout_state::LayoutState;
+use crate::passport::PassportState;
 use crate::project::ProjectState;
 use crate::proxy::ProxyCache;
 use crate::ui;
@@ -100,6 +101,8 @@ pub struct CollageApp {
     /// Fotoordner (bleibt bei „Neu“ und über Neustarts erhalten).
     pub folder: FolderState,
     pub sidebar_tab: SidebarTab,
+    /// Ausweismodus (Passbilder auf einem Bogen).
+    pub passport: PassportState,
 }
 
 impl CollageApp {
@@ -134,6 +137,7 @@ impl CollageApp {
             project: ProjectState::new(),
             folder: FolderState::new(),
             sidebar_tab: SidebarTab::Images,
+            passport: PassportState::new(),
         };
         if let Some(path) = config::load_settings().last_folder {
             app.folder.open(path);
@@ -157,6 +161,7 @@ impl CollageApp {
         self.status = None;
         self.layout = LayoutState::new();
         self.design = Design::default();
+        self.passport = PassportState::new();
         self.view.reset();
         self.drag = Drag::None;
         self.proxies.clear();
@@ -542,6 +547,9 @@ impl eframe::App for CollageApp {
         self.layout.update(&self.assets);
         ui::inspector::show(ctx, self);
         self.layout.update(&self.assets);
+        if self.passport.active {
+            self.passport.settle();
+        }
         ui::workspace::show(ctx, self);
         ui::export_dialog::show(ctx, self);
         crate::project::show_dialogs(ctx, self);

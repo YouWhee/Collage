@@ -19,6 +19,10 @@ enum RatioPick {
 }
 
 pub fn show(ctx: &egui::Context, app: &mut CollageApp) {
+    if app.passport.active {
+        crate::ui::passport::show_panel(ctx, app);
+        return;
+    }
     let lang = app.lang;
     egui::SidePanel::right("inspector")
         .resizable(true)

@@ -8,6 +8,7 @@ pub mod asset;
 pub mod color;
 pub mod design;
 pub mod i18n;
+pub mod passport;
 pub mod placement;
 pub mod presets;
 pub mod style;
@@ -19,6 +20,7 @@ pub use asset::{Asset, AssetId, AssetList, AssetStatus};
 pub use color::Rgba;
 pub use design::{Design, ImageOverride};
 pub use i18n::{tr, Key, Language};
+pub use passport::{PassportSheet, Template as PassportTemplate};
 pub use placement::{FitMode, Placement, ZOOM_MAX, ZOOM_MIN_FIT};
 pub use presets::{default_presets, parse_presets, ParsedPresets, PlatformPreset};
 pub use style::{

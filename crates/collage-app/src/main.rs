@@ -7,6 +7,7 @@ mod folder;
 mod fonts;
 mod import;
 mod layout_state;
+mod passport;
 mod project;
 mod proxy;
 mod ui;

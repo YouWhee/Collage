@@ -22,5 +22,5 @@ HERE="$(dirname "$(readlink -f "$0")")"
 exec "$HERE/usr/bin/collage" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"
-ARCH=x86_64 appimagetool --no-appstream "$APPDIR" target/Collage-x86_64.AppImage
+ARCH=x86_64 appimagetool "$APPDIR" target/Collage-x86_64.AppImage
 echo "Fertig: target/Collage-x86_64.AppImage"

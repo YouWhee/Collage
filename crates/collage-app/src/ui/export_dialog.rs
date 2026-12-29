@@ -89,22 +89,36 @@ fn settings(ui: &mut egui::Ui, app: &mut CollageApp) {
         }
     });
 
+    let passport = app.passport.active;
+    if passport {
+        app.sync_passport_export();
+    }
     ui.add_space(6.0);
     ui.label(egui::RichText::new(tr(lang, Key::ExportSize)).strong());
-    ui.horizontal(|ui| {
-        ui.add(
-            egui::DragValue::new(&mut app.export.long_edge)
-                .range(MIN_LONG_EDGE..=MAX_LONG_EDGE)
-                .speed(10.0)
-                .suffix(" px"),
-        );
-        for preset in SIZE_PRESETS {
-            if ui.small_button(preset.to_string()).clicked() {
-                app.export.long_edge = preset;
+    if passport {
+        ui.weak(tr(lang, Key::PassExportLocked));
+    } else {
+        ui.horizontal(|ui| {
+            ui.add(
+                egui::DragValue::new(&mut app.export.long_edge)
+                    .range(MIN_LONG_EDGE..=MAX_LONG_EDGE)
+                    .speed(10.0)
+                    .suffix(" px"),
+            );
+            for preset in SIZE_PRESETS {
+                if ui.small_button(preset.to_string()).clicked() {
+                    app.export.long_edge = preset;
+                }
             }
-        }
-    });
-    let (width, height) = app.layout.ratio.output_size(app.export.long_edge);
+        });
+    }
+    let ratio = if passport {
+        let sheet = &app.passport.sheet;
+        crate::passport::ratio_of(sheet.page_w, sheet.page_h)
+    } else {
+        app.layout.ratio
+    };
+    let (width, height) = ratio.output_size(app.export.long_edge);
     ui.label(
         tr(lang, Key::ExportResultSize)
             .replacen("{}", &width.to_string(), 1)
@@ -121,6 +135,9 @@ fn settings(ui: &mut egui::Ui, app: &mut CollageApp) {
             }
         }
     });
+    if passport {
+        ui.weak(tr(lang, Key::PassExportRound));
+    }
     let (cm_w, cm_h) = print_size_cm(width, height, app.export.dpi as f32);
     ui.label(
         tr(lang, Key::ExportPrintSize)
@@ -138,7 +155,8 @@ fn settings(ui: &mut egui::Ui, app: &mut CollageApp) {
 
     ui.add_space(6.0);
     let warn = ui.visuals().warn_fg_color;
-    if matches!(app.design.style.background, Background::Transparent)
+    if !passport
+        && matches!(app.design.style.background, Background::Transparent)
         && !app.export.format.has_alpha()
     {
         ui.colored_label(warn, tr(lang, Key::ExportAlphaWarning));

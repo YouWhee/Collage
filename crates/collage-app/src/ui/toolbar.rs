@@ -70,10 +70,20 @@ pub fn show(ctx: &egui::Context, app: &mut CollageApp) {
 
             ui.separator();
 
+            let mut passport_on = app.passport.active;
+            if ui
+                .toggle_value(&mut passport_on, tr(lang, Key::PassToolbar))
+                .changed()
+            {
+                app.set_passport_active(passport_on);
+            }
+
+            ui.separator();
+
             // Neues Layout lohnt sich erst, wenn es Alternativen gibt.
             let has_alternatives = app.layout.available.len() > 1;
             let new_layout = ui.add_enabled(
-                has_alternatives,
+                has_alternatives && !app.passport.active,
                 egui::Button::new(tr(lang, Key::ToolNewLayout)),
             );
             if new_layout.clicked() {

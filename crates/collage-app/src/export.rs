@@ -120,6 +120,14 @@ impl CollageApp {
         if self.assets.is_empty() {
             return Some(Key::ExportNoImages);
         }
+        if self.passport.active {
+            // Nur das Passfoto muss bereit sein.
+            let ready = self
+                .passport_photo()
+                .and_then(|i| self.assets.items().get(i))
+                .is_some_and(|a| a.is_ready());
+            return (!ready).then_some(Key::ExportStillLoading);
+        }
         if self
             .assets
             .items()
@@ -132,6 +140,11 @@ impl CollageApp {
     }
 
     fn build_export_job(&self) -> ExportJob {
+        if self.passport.active {
+            if let Some(job) = self.passport_export_job() {
+                return job;
+            }
+        }
         let images = self
             .assets
             .items()
@@ -164,6 +177,16 @@ impl CollageApp {
 
     pub fn open_export_dialog(&mut self) {
         self.export.open = true;
+        self.sync_passport_export();
+    }
+
+    /// Im Ausweismodus ergibt sich die Pixelgröße aus Bogenmaß und DPI.
+    pub fn sync_passport_export(&mut self) {
+        if self.passport.active {
+            let edge = self.passport.sheet.long_edge_px(self.export.dpi.max(1));
+            self.export.long_edge =
+                edge.clamp(collage_export::MIN_LONG_EDGE, collage_export::MAX_LONG_EDGE);
+        }
     }
 
     /// Öffnet den Speichern-Dialog; nach der Auswahl startet der Export.

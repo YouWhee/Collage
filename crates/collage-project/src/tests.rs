@@ -17,6 +17,7 @@ fn sample() -> Project {
             NRect::new(0.0, 0.0, 0.37, 1.0),
             NRect::new(0.37, 0.0, 0.63, 1.0),
         ]),
+        passport: Some(collage_core::PassportSheet::standard()),
         ..Project::default()
     };
     project.style.border_width = 1.25;
@@ -297,4 +298,19 @@ fn text_box_is_off_unless_saved_and_values_are_limited() {
     // Nur eine Rahmenstärke ohne Farbe schaltet den Rahmen nicht ein.
     let width_only = "collage-project 1\n[text]\ntext = a\nborder_width = 1\n";
     assert!(!from_text(width_only, None).unwrap().texts[0].border_on);
+}
+
+#[test]
+fn passport_round_trip_and_bad_value() {
+    let text = to_text(&sample(), None);
+    assert!(text.contains("passport = 1000,1500,350,450,2,3,0,0,150,75,1"));
+    assert_eq!(from_text(&text, None).unwrap().passport, sample().passport);
+    assert_eq!(
+        from_text("collage-project 1\n", None).unwrap().passport,
+        None
+    );
+    assert!(matches!(
+        from_text("collage-project 1\npassport = 1,2\n", None),
+        Err(ProjectError::Syntax { line, .. }) if line >= 1
+    ));
 }

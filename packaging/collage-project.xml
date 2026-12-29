@@ -5,6 +5,6 @@
     <comment xml:lang="de">Collage-Projekt</comment>
     <magic priority="50"><match type="string" offset="0" value="collage-project "/></magic>
     <glob pattern="*.collage"/>
-    <icon name="collage"/>
+    <icon name="application-x-collage-project"/>
   </mime-type>
 </mime-info>

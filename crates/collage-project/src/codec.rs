@@ -113,6 +113,9 @@ pub fn write(project: &Project, base: Option<&Path>) -> String {
             .collect();
         w.kv("cells", text.join(";"));
     }
+    if let Some(sheet) = &project.passport {
+        w.kv("passport", sheet.to_text());
+    }
 
     let s = &project.style;
     w.section("style");
@@ -549,6 +552,13 @@ pub fn read(text: &str, base: Option<&Path>) -> Result<Project, ProjectError> {
 
     if let Some(v) = global.get("cells") {
         project.cells = Some(parse_cells(v).ok_or_else(|| global.err("cells", "cell list"))?);
+    }
+
+    if let Some(v) = global.get("passport") {
+        project.passport = Some(
+            collage_core::PassportSheet::from_text(v)
+                .ok_or_else(|| global.err("passport", "passport settings"))?,
+        );
     }
 
     for section in &sections[1..] {
